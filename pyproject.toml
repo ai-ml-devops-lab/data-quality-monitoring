@@ -1,0 +1,148 @@
+# Build system configuration according to PEP 517/518.
+# This tells Python packaging tools how the project should be built.
+[build-system]
+
+# Build-time dependencies.
+# setuptools is used to build the package.
+# wheel allows building a .whl distribution file.
+requires = ["setuptools>=68", "wheel"]
+
+# Defines the build backend.
+# setuptools.build_meta is the modern setuptools backend used by tools like pip and build.
+build-backend = "setuptools.build_meta"
+
+
+# Project metadata according to PEP 621.
+# This section describes the Python package itself.
+[project]
+
+# The package name used when installing or publishing the project.
+# Example:
+#   pip install data-quality-monitoring
+name = "data-quality-monitoring"
+
+# The current version of the package.
+# This is important for releases, dependency management and publishing.
+version = "0.1.0"
+
+# Short description of the project.
+# This is shown by package indexes and packaging tools.
+description = "Data quality and drift checks for ML systems"
+
+# Path to the README file.
+# The README is typically used as the long project description on package indexes.
+readme = "README.md"
+
+# Minimum supported Python version.
+# The package can only be installed with Python 3.11 or newer.
+requires-python = ">=3.11"
+
+# Runtime dependencies required when the package is installed.
+# These libraries are needed for the application to work.
+dependencies = [
+    # Used for tabular data processing.
+    "pandas>=2.2",
+
+    # Used for numerical operations.
+    "numpy>=1.26",
+
+    # Used to build the command-line interface.
+    "typer>=0.12",
+
+    # Used for data validation and typed models.
+    "pydantic>=2.8",
+]
+
+
+# Defines command-line scripts installed with the package.
+[project.scripts]
+
+# Creates a CLI command called "dq-check".
+# When the user runs "dq-check", Python executes the Typer app
+# located at data_quality_monitoring.cli:app.
+dq-check = "data_quality_monitoring.cli:app"
+
+
+# Optional dependency groups.
+# These dependencies are not installed by default.
+[project.optional-dependencies]
+
+# Development dependencies.
+# Install with:
+#   pip install -e ".[dev]"
+dev = [
+    # Testing framework.
+    "pytest>=8.2",
+
+    # Test coverage plugin for pytest.
+    "pytest-cov>=5.0",
+
+    # Fast Python linter and formatter tooling.
+    "ruff>=0.6",
+
+    # Static type checker.
+    "mypy>=1.11",
+
+    # Generates static API documentation from Python docstrings.
+    "pdoc>=15.0",
+
+    # Type stubs for the requests library.
+    "types-requests",
+
+    # Type stubs for pandas.
+    "pandas-stubs>=2.2",
+]
+
+
+# setuptools package discovery configuration.
+[tool.setuptools.packages.find]
+
+# Tells setuptools to look for Python packages inside the "src" directory.
+# This means the project likely uses a src-layout:
+#
+#   src/
+#     data_quality_monitoring/
+#       __init__.py
+where = ["src"]
+
+
+# Ruff configuration.
+# Ruff is used for linting and optionally formatting Python code.
+[tool.ruff]
+
+# Maximum allowed line length before Ruff reports formatting/linting issues.
+line-length = 100
+
+
+# Ruff linting rule selection.
+[tool.ruff.lint]
+
+# Enabled lint rule groups:
+# E   = pycodestyle errors
+# F   = Pyflakes
+# I   = import sorting
+# B   = flake8-bugbear
+# UP  = pyupgrade
+# SIM = flake8-simplify
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+
+# mypy configuration.
+# mypy performs static type checking.
+[tool.mypy]
+
+# Tells mypy to type-check the project as Python 3.11 code.
+python_version = "3.11"
+
+# Enables strict type checking.
+# This makes mypy much more sensitive and helps catch type-related bugs early.
+strict = true
+
+# Allows decorators without type annotations.
+# This is sometimes useful because some libraries or framework decorators
+# are difficult to type precisely.
+disallow_untyped_decorators = false
+
+# Ignores missing type hints from third-party libraries.
+# This avoids mypy errors when dependencies do not provide complete type information.
+ignore_missing_imports = true
